@@ -47,6 +47,8 @@
         lockInput:          document.getElementById('lock-password-input'),
         lockTogglePwd:      document.getElementById('lock-toggle-pwd'),
         lockError:          document.getElementById('lock-error'),
+        // Floating controls
+        converterNavBtn:    document.getElementById('converter-nav-btn'),
     };
 
     // ─── State ───────────────────────────────────────────────────────────────────
@@ -1330,9 +1332,48 @@
         });
     }
 
-    // ─── Security Lock Screen & Init ──────────────────────────────────────────────
+    // ─── Security Lock Screen, Browser Data Sync & Init ───────────────────────────
     const APP_PASSWORD = '203001';
+    const AUTH_SESSION_KEY = 'app_unlocked';
+    const CUSTOM_SUBJECTS_KEY = 'custom_subjects_data_v1';
     let isUnlocked = false;
+
+    function applyBrowserStoredSubjects() {
+        try {
+            const raw = localStorage.getItem(CUSTOM_SUBJECTS_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || !parsed.subjects || typeof parsed.subjects !== 'object') {
+                return;
+            }
+            if (parsed.mode === 'fresh') {
+                Object.keys(subjectsData).forEach(k => delete subjectsData[k]);
+            }
+            Object.entries(parsed.subjects).forEach(([code, subj]) => {
+                if (subj && typeof subj === 'object' && Array.isArray(subj.questions)) {
+                    subjectsData[code] = subj;
+                }
+            });
+        } catch (e) {
+            console.error('Lỗi đọc dữ liệu đề tùy chỉnh từ trình duyệt:', e);
+        }
+    }
+
+    if (els.converterNavBtn) {
+        els.converterNavBtn.addEventListener('click', (e) => {
+            if (isExamMode && !isReviewMode) {
+                e.preventDefault();
+                saveSession();
+                showConfirm('Bạn đang trong bài thi thử chưa nộp. Chuyển sang trang Nhập đề Word lúc này? (Phiên thi hiện tại vẫn được lưu tự động)').then(ok => {
+                    if (ok) window.location.href = els.converterNavBtn.href;
+                });
+                return;
+            }
+            if (activeQuestions.length > 0 && !isReviewMode) {
+                saveSession();
+            }
+        });
+    }
 
     function checkSessionRestore() {
         try {
@@ -1390,18 +1431,30 @@
     }
 
     function initApp() {
+        applyBrowserStoredSubjects();
         renderSubjects();
         checkSessionRestore();
     }
 
-    function unlockApp() {
+    function unlockApp(instant = false) {
         isUnlocked = true;
+        try {
+            sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+        } catch (e) {}
+        if (els.converterNavBtn) {
+            els.converterNavBtn.classList.remove('hidden');
+        }
         if (els.lockScreen) {
-            els.lockScreen.classList.add('unlocking');
-            setTimeout(() => {
+            if (instant) {
                 els.lockScreen.classList.add('hidden');
                 els.lockScreen.classList.remove('unlocking');
-            }, 300);
+            } else {
+                els.lockScreen.classList.add('unlocking');
+                setTimeout(() => {
+                    els.lockScreen.classList.add('hidden');
+                    els.lockScreen.classList.remove('unlocking');
+                }, 300);
+            }
         }
         if (els.homeScreen) {
             els.homeScreen.classList.remove('hidden');
@@ -1445,6 +1498,16 @@
             if (els.lockError) els.lockError.classList.add('hidden');
             els.lockInput.classList.remove('shake');
         });
+    }
+
+    let alreadyUnlocked = false;
+    try {
+        alreadyUnlocked = sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
+    } catch (e) {}
+
+    if (alreadyUnlocked) {
+        unlockApp(true);
+    } else if (els.lockInput) {
         setTimeout(() => els.lockInput.focus(), 150);
     }
 })();

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f4f6">
     <meta name="description" content="Ôn tập trắc nghiệm Giáo dục Quốc phòng và An ninh (GDQP & AN)">
     <title>GDQP và AN</title>
-    <link rel="stylesheet" href="style.css?v=2.3">
+    <link rel="stylesheet" href="style.css?v=2.4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -183,10 +183,16 @@
     </style>
 </head>
 <body>
-    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chuyển giao diện sáng / tối">
-        <span class="theme-icon">🌙</span>
-        <span class="theme-text">Giao diện tối</span>
-    </button>
+    <div class="floating-top-controls">
+        <a id="converter-nav-btn" href="converter.html" class="floating-pill-btn converter-nav-btn hidden" aria-label="Nhập đề từ Word" title="Mở công cụ chuyển đổi đề trắc nghiệm từ Word">
+            <span class="pill-btn-icon">⚡</span>
+            <span class="pill-btn-text">Nhập đề Word</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle-btn floating-pill-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chuyển giao diện sáng / tối">
+            <span class="theme-icon pill-btn-icon">🌙</span>
+            <span class="theme-text pill-btn-text">Giao diện tối</span>
+        </button>
+    </div>
 
     <!-- ─── Lock Screen (Security Authentication) ─── -->
     <div id="lock-screen" class="lock-overlay">
@@ -210,7 +216,7 @@
                 <button type="submit" id="lock-submit-btn" class="btn-primary lock-submit-btn">Xác nhận truy cập ➡️</button>
             </form>
 
-            <p class="lock-hint">💡 Mật khẩu chỉ có hiệu lực trong phiên này. Thoát tab hoặc F5 sẽ cần xác thực lại.</p>
+            <p class="lock-hint">💡 Mật khẩu có hiệu lực trong suốt phiên làm việc của tab này. Đóng tab sẽ cần xác thực lại.</p>
         </div>
     </div>
 
@@ -348,7 +354,7 @@
         </div>
     </footer>
 
-    <script src="data.js?v=2.3"></script>
-    <script src="script.js?v=2.3"></script>
+    <script src="data.js?v=2.4"></script>
+    <script src="script.js?v=2.4"></script>
 </body>
 </html>

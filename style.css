@@ -139,14 +139,21 @@ button:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   THEME TOGGLE BUTTON (Pill shape floating)
+   FLOATING TOP CONTROLS (CONVERTER LINK + THEME TOGGLE)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.theme-toggle-btn {
+.floating-top-controls {
     position: fixed;
     top: 20px;
     right: 24px;
     z-index: 100000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.floating-pill-btn,
+.theme-toggle-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -160,14 +167,23 @@ button:focus-visible {
     cursor: pointer;
     box-shadow: var(--shadow-sm);
     backdrop-filter: blur(8px);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
+.floating-pill-btn:hover,
 .theme-toggle-btn:hover {
     border-color: var(--border-hover);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
 }
 
+.floating-pill-btn:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
+.pill-btn-icon,
 .theme-icon {
     font-size: 1rem;
     line-height: 1;
@@ -1606,7 +1622,8 @@ body {
     .btn-secondary:active,
     .btn-icon:active,
     .btn-pin:active,
-    .palette-item:active {
+    .palette-item:active,
+    .floating-pill-btn:active {
         transform: scale(0.985);
         opacity: 0.92;
     }
@@ -1617,10 +1634,15 @@ body {
         padding: 12px 10px;
     }
 
-    /* Floating Theme Toggle on Mobile: Compact Round Pill */
-    .theme-toggle-btn {
+    /* Floating Top Controls on Mobile: Compact Round Pills */
+    .floating-top-controls {
         top: 10px;
         right: 10px;
+        gap: 8px;
+    }
+
+    .floating-pill-btn,
+    .theme-toggle-btn {
         width: 38px;
         height: 38px;
         padding: 0;
@@ -1631,12 +1653,15 @@ body {
         box-shadow: var(--shadow-md);
     }
 
+    .floating-pill-btn .pill-btn-text,
     .theme-toggle-btn .theme-text {
         display: none;
     }
 
+    .floating-pill-btn .pill-btn-icon,
     .theme-toggle-btn .theme-icon {
         font-size: 1.15rem;
+        line-height: 1;
     }
 
     /* Home Container */
